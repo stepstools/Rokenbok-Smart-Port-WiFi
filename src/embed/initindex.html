@@ -4,7 +4,7 @@
 <head>
     <meta charset='UTF-8'>
     <meta name='viewport' content='width=device-width, initial-scale=1.0'>
-    <link rel="icon" href="favicon.ico?v=4f32ecc8f43d" type="image/x-icon"/>
+    <link rel="icon" href="favicon.ico?v=4f32ecc8f43d" type="image/x-icon" />
     <title>Smart Port WiFi Adapter Initialization</title>
     <style>
         @font-face {
@@ -18,7 +18,11 @@
             font-family: 'Arial';
         }
 
-        body, h1, h2, p, ul {
+        body,
+        h1,
+        h2,
+        p,
+        ul {
             margin: 0;
             padding: 0;
             line-height: 1.5;
@@ -103,7 +107,8 @@
             margin-top: 4px;
         }
 
-        input[type="text"], input[type="password"]  {
+        input[type="text"],
+        input[type="password"] {
             width: 200px;
         }
 
@@ -150,30 +155,34 @@
     <div id="form">
         <form action="/submit" method="post">
             <h1>System Initialization</h1><br>
-            <strong>Admin Password:</strong> <input type="password" name="adminpassword" maxlength="32" placeholder="1234" required><br>
-            <notice style="color: red;"><strong>IMPORTANT:</strong> Do NOT use a password used for anything else.</notice><br>
-            <notice style="color: red;">Your admin password will be sent unencrypted when accesing the admin page.</notice><br><br>
+            <strong>Admin Password:</strong> <input type="password" name="adminpassword" maxlength="32"
+                placeholder="1234" required><br>
+            <notice style="color: red;"><strong>IMPORTANT:</strong> Do NOT use a password used for anything else.
+            </notice><br>
+            <notice style="color: red;">Your admin password will be sent unencrypted when accesing the admin page.
+            </notice><br><br>
             <strong>WiFi SSID:</strong> <input type="text" name="ssid" maxlength="32" placeholder="SSID" required><br>
-            <strong>WiFi Password:</strong> <input type="password" name="password" maxlength="64" placeholder="WiFi Password" required><br><br>
-    
+            <strong>WiFi Password:</strong> <input type="password" name="password" maxlength="64"
+                placeholder="WiFi Password" required><br><br>
+
             <strong>Default Gateway:</strong>
             <input type="number" name="gw1" min="0" max="255" step="1" placeholder="192" required> .
             <input type="number" name="gw2" min="0" max="255" step="1" placeholder="168" required> .
             <input type="number" name="gw3" min="0" max="255" step="1" placeholder="1" required> .
             <input type="number" name="gw4" min="0" max="255" step="1" placeholder="1" required><br>
-    
+
             <strong>Static IP:</strong>
             <input type="number" name="sip1" min="0" max="255" step="1" placeholder="192" required> .
             <input type="number" name="sip2" min="0" max="255" step="1" placeholder="168" required> .
             <input type="number" name="sip3" min="0" max="255" step="1" placeholder="1" required> .
             <input type="number" name="sip4" min="0" max="255" step="1" placeholder="2" required><br>
-    
+
             <strong>Subnet Mask:</strong>
             <input type="number" name="nm1" min="0" max="255" step="1" placeholder="255" required> .
             <input type="number" name="nm2" min="0" max="255" step="1" placeholder="255" required> .
             <input type="number" name="nm3" min="0" max="255" step="1" placeholder="255" required> .
             <input type="number" name="nm4" min="0" max="255" step="1" placeholder="0" required><br><br>
-    
+
             <input type="submit" value="Submit">
 
             <br><br>
@@ -181,18 +190,22 @@
             <strong>SSID:</strong> Your WiFi Network Name<br>
             <strong>Password:</strong> Your WiFi Network Password (Enter "X" For No Password)<br><br>
             <strong>Default Gateway:</strong> Your Router's IP Address<br>
-            <strong>Finding It:</strong> Run "ipconfig" in the command prompt.  Commonly 192.168.1.1 or 192.168.0.1 or 10.0.0.1.<br><br>
+            <strong>Finding It:</strong> Run "ipconfig" in the command prompt. Commonly 192.168.1.1 or 192.168.0.1 or
+            10.0.0.1.<br><br>
             <strong>Static IP:</strong> Desired IP Address for the Smart Port Adapter<br>
-            <strong>Picking One:</strong> Change just the last number of your default gateway to something else from 2-255.<br>
-            <strong>Note:</strong> This is the address you'll type into the web browser on devices connected to your local network.<br><br>
+            <strong>Picking One:</strong> Change just the last number of your default gateway to something else from
+            2-255.<br>
+            <strong>Note:</strong> This is the address you'll type into the web browser on devices connected to your
+            local network.<br><br>
             <strong>Subnet Mask:</strong> Your Network's Subnet Mask<br>
-            <strong>Finding It:</strong> Run "ipconfig" in the command prompt.  Commonly 255.255.255.0.<br><br><br><br>
+            <strong>Finding It:</strong> Run "ipconfig" in the command prompt. Commonly 255.255.255.0.<br><br><br><br>
         </form>
     </div>
-    
+
 
     <footer>
         <p>Designed By Stepstools in California. Assembled in USA.</p>
     </footer>
 </body>
+
 </html>

@@ -3,8 +3,8 @@
 
 <head>
     <meta charset='UTF-8'>
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"/>
-    <link rel="icon" href="favicon.ico?v=4f32ecc8f43d" type="image/x-icon"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <link rel="icon" href="favicon.ico?v=4f32ecc8f43d" type="image/x-icon" />
     <title>Smart Port WiFi Adapter</title>
     <style>
         @font-face {
@@ -16,11 +16,15 @@
             position: relative;
             min-height: 100%;
             font-family: 'Arial';
-            -webkit-touch-callout: none; /* Safari */
-            -webkit-user-select: none; /* Chrome */     
-            -moz-user-select: none; /* Firefox */
-            -ms-user-select: none; /* Internet Explorer/Edge */
-            user-select: none; 
+            -webkit-touch-callout: none;
+            /* Safari */
+            -webkit-user-select: none;
+            /* Chrome */
+            -moz-user-select: none;
+            /* Firefox */
+            -ms-user-select: none;
+            /* Internet Explorer/Edge */
+            user-select: none;
         }
 
         body,
@@ -99,7 +103,7 @@
         .status_menu {
             display: flex;
             flex-wrap: wrap;
-            justify-content: center; 
+            justify-content: center;
             text-align: center;
             gap: 0px 60px;
         }
@@ -243,7 +247,7 @@
         .eight_controller_container {
             display: flex;
             flex-wrap: wrap;
-            justify-content: center; 
+            justify-content: center;
             text-align: center;
             gap: 0px 30px;
             padding-bottom: 60px;
@@ -377,7 +381,16 @@
             font-size: 30px;
         }
 
-        .U.active, .D.active, .L.active, .R.active, .A.active, .B.active, .X.active, .Y.active, .RT.active, .LT.active {
+        .U.active,
+        .D.active,
+        .L.active,
+        .R.active,
+        .A.active,
+        .B.active,
+        .X.active,
+        .Y.active,
+        .RT.active,
+        .LT.active {
             background-color: #65A81E;
         }
 
@@ -577,10 +590,10 @@
         </div>
     </div>
 
-    <div class='eight_controller_container'>      
+    <div class='eight_controller_container'>
         <div class='CTRL1'>
             <input type='text' id='username_ctrl_1' class='controller-name-input' maxlength='16' autocomplete='off'
-            value='Touch Controller'>
+                value='Touch Controller'>
             <div class='controller_container'>
                 <div class='L' id="left">L</div>
                 <div class='U' id="up">U</div>
@@ -630,10 +643,10 @@
         //const ctrColors = ['#99ccff', '#6ce0e0', '#c4ff4d', '#ffff33', '#ff8533', '#ff3366', '#cc66cc', '#751aff', '#ff9999', '#ffa500', '#ccff33', '#66ff66', '#ccc'] // Controller colors (V1-V4, P1-P4, D1-D4, N/C).  Based on Rokenbok control key colors.
         const ctrColors = ['#99ccff', '#6ce0e0', '#c4ff4d', '#ffff33', '#ff8533', '#ff3366', '#cc66cc', '#751aff', '#999999', '#808080', '#666666', '#4d4d4d', '#ccc'] // Controller colors (V1-V4, P1-P4, D1-D4, N/C).  Based on Rokenbok control key colors.
         const ctrButtonColors = ['#99ccff', '#6ce0e0', '#c4ff4d', '#ffff33', '#ff8533', '#ff3366', '#cc66cc', '#751aff', '#999999', '#808080', '#666666', '#4d4d4d', '#adadad'] // Controller button colors (V1-V4, P1-P4, D1-D4, N/C).  Based on Rokenbok control key colors.
-        
+
         let vehicle_names = ["No Data", "No Data", "No Data", "No Data", "No Data", "No Data", "No Data", "No Data", "No Data", "No Data", "No Data", "No Data", "No Data", "No Data", "No Data"] // Pulled from the server once the websocket opens.
         let user_names = ["No Data", "No Data", "No Data", "No Data", "No Data", "No Data", "No Data", "No Data", "No Data", "No Data", "No Data", "No Data"] // Pulled from the server once the websocket opens.
-        
+
         let assigned_controller = 8;
         let control_key = 0;
         let selValue = 15;
@@ -644,7 +657,7 @@
             if (document.activeElement === userNameTextBox) {
                 return true;
             } else {
-            return false;
+                return false;
             }
         }
 
@@ -691,7 +704,7 @@
                     document.querySelector(`.CTRL1 .NAME`).textContent = selValue === 15 ? '' : vehicle_names[selValue];
                 }
 
-            // First byte 0xC0 indicates status array received. Process it here.
+                // First byte 0xC0 indicates status array received. Process it here.
             } else if (data_array[0] == 0xC0 && data_array.length > 8) {
                 let timesVehicleSelected = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0];
 
@@ -753,7 +766,7 @@
                         if (data_array[i + 13] == 1) {
                             document.querySelector(`.PC${i}`).style.outline = "3px solid red";
                         }
-                }
+                    }
                 }
                 let any_dpi_used = false;
                 for (let i = 1; i < 5; i++) { // DPI Controller Control Keys
@@ -792,13 +805,13 @@
                     document.querySelector(`.CTRL1 .CTR`).style.backgroundColor = ctrColors[assigned_controller];
                 }
 
-            // First byte 0xC1 indicates a new control key has been assigned.
+                // First byte 0xC1 indicates a new control key has been assigned.
             } else if (data_array[0] == 0xC1 && data_array.length > 2) {
                 if ((data_array[1] >= 0) && (data_array[1] <= 8)) {
                     control_key = data_array[2];
                 }
 
-            // First byte 0xC2 indicates vehicle names have been received.
+                // First byte 0xC2 indicates vehicle names have been received.
             } else if (data_array[0] == 0xC2) {
                 const decoder = new TextDecoder('utf-8');
                 let stringed_data_array = decoder.decode(data_array);
@@ -808,7 +821,7 @@
 
                 vehicle_names = string_parts_array;
 
-            // First byte 0xC4 indicates user names have been received.
+                // First byte 0xC4 indicates user names have been received.
             } else if (data_array[0] == 0xC4) {
                 const decoder = new TextDecoder('utf-8');
                 let stringed_data_array = decoder.decode(data_array);
@@ -818,7 +831,7 @@
 
                 user_names = string_parts_array;
 
-            // First byte 0xC5 indicates admin data has been received.
+                // First byte 0xC5 indicates admin data has been received.
             } else if (data_array[0] == 0xC5) {
                 //share_mode = data_array[1];
                 is16sel_mode = data_array[2];
@@ -869,7 +882,7 @@
             selValue = parseInt(selectElement.value);
             sendControlData(0x20);
         }
-        
+
         function buttonPressed(buttonId) {
             if (buttonId === "left") {
                 //console.log("Left button pressed.");
